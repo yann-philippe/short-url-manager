@@ -1,0 +1,511 @@
+/**
+ * Styles communs pour Short URL Manager
+ * Version: 1.6.0
+ */
+
+/* Reset et base */
+* {
+    box-sizing: border-box;
+}
+
+/* Corps de page pour les pages publiques */
+body {
+    font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+/* Container principal */
+.surl-container {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    padding: 40px;
+    width: 100%;
+    max-width: 500px;
+    margin: 50px auto;
+    backdrop-filter: blur(10px);
+    animation: fadeInUp 0.6s ease-out;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Header */
+.surl-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.surl-header h1 {
+    color: #333;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.surl-header p {
+    color: #666;
+    font-size: 16px;
+    margin: 0;
+}
+
+/* Formulaires */
+.surl-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.surl-input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.surl-input-label {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.surl-input {
+    padding: 16px;
+    border: 2px solid #e1e5e9;
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: inherit;
+    transition: all 0.3s ease;
+    background: #fff;
+}
+
+.surl-input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.surl-input:disabled {
+    background: #f5f5f5;
+    color: #999;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.surl-input::placeholder {
+    color: #adb5bd;
+}
+
+/* Checkbox personnalisée */
+.surl-checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border: 2px solid #e1e5e9;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    user-select: none;
+}
+
+.surl-checkbox-group:hover {
+    border-color: #667eea;
+    background: #f0f8ff;
+}
+
+.surl-checkbox {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.surl-checkbox-label {
+    font-size: 15px;
+    color: #333;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+/* Boutons */
+.surl-button {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 16px 24px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.surl-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.surl-button:active {
+    transform: translateY(0);
+}
+
+.surl-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.surl-button.secondary {
+    background: #dc3545;
+    font-size: 14px;
+    padding: 12px 24px;
+}
+
+.surl-button.secondary:hover {
+    box-shadow: 0 6px 20px rgba(220, 53, 69, 0.4);
+}
+
+.surl-button-icon {
+    font-size: 18px;
+}
+
+/* Messages et alertes */
+.surl-message,
+.surl-error,
+.surl-success {
+    padding: 16px;
+    border-radius: 8px;
+    margin: 20px 0;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.surl-message,
+.surl-success {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.surl-error {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+.surl-message a,
+.surl-success a {
+    color: #155724;
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 1px solid #155724;
+}
+
+.surl-message a:hover,
+.surl-success a:hover {
+    border-bottom-width: 2px;
+}
+
+/* Container QR Code */
+.surl-qr-container {
+    text-align: center;
+    margin: 30px 0;
+    padding: 30px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border: 2px dashed #dee2e6;
+    animation: fadeIn 0.5s ease-out;
+}
+
+.surl-qr-container img {
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+    max-width: 200px;
+    height: auto;
+}
+
+/* Shortcode */
+.surl-shortcode {
+    background: #fff;
+    border: 2px solid #667eea;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 15px auto;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 28px;
+    font-weight: bold;
+    color: #000;
+    letter-spacing: 2px;
+    text-align: center;
+    user-select: all;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    max-width: 300px;
+}
+
+.surl-shortcode:hover {
+    background: #f0f8ff;
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+}
+
+/* Section de copie */
+.surl-copy-section {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.surl-copy-input {
+    flex: 1;
+    padding: 10px 15px;
+    border: 2px solid #e1e5e9;
+    border-radius: 6px;
+    font-size: 14px;
+    background: #f8f9fa;
+}
+
+.surl-copy-button {
+    padding: 10px 20px;
+    background: #28a745;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.surl-copy-button:hover {
+    background: #218838;
+    transform: translateY(-1px);
+}
+
+/* Footer */
+.surl-logout {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 1px solid #eee;
+}
+
+.surl-footer {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.surl-footer a {
+    color: #666;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.surl-footer a:hover {
+    color: #667eea;
+}
+
+/* Utilitaires */
+.surl-text-center {
+    text-align: center;
+}
+
+.surl-mt-1 { margin-top: 0.5rem; }
+.surl-mt-2 { margin-top: 1rem; }
+.surl-mt-3 { margin-top: 1.5rem; }
+.surl-mt-4 { margin-top: 2rem; }
+
+.surl-mb-1 { margin-bottom: 0.5rem; }
+.surl-mb-2 { margin-bottom: 1rem; }
+.surl-mb-3 { margin-bottom: 1.5rem; }
+.surl-mb-4 { margin-bottom: 2rem; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    
+    .surl-container {
+        padding: 30px 20px;
+        margin: 20px auto;
+    }
+    
+    .surl-header h1 {
+        font-size: 24px;
+    }
+    
+    .surl-header p {
+        font-size: 14px;
+    }
+    
+    .surl-input {
+        padding: 14px;
+        font-size: 15px;
+    }
+    
+    .surl-button {
+        padding: 14px 20px;
+        font-size: 15px;
+    }
+    
+    .surl-qr-container {
+        padding: 20px;
+    }
+    
+    .surl-qr-container img {
+        max-width: 160px;
+    }
+    
+    .surl-shortcode {
+        font-size: 22px;
+        padding: 15px;
+        letter-spacing: 1px;
+    }
+    
+    .surl-copy-section {
+        flex-direction: column;
+    }
+    
+    .surl-copy-button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .surl-container {
+        padding: 25px 15px;
+        border-radius: 8px;
+    }
+    
+    .surl-header h1 {
+        font-size: 22px;
+    }
+    
+    .surl-shortcode {
+        font-size: 20px;
+    }
+}
+
+/* Mode sombre (optionnel) */
+@media (prefers-color-scheme: dark) {
+    /* Vous pouvez ajouter des styles pour le mode sombre ici */
+}
+
+/* Accessibilité */
+.surl-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Focus visible pour l'accessibilité */
+.surl-button:focus-visible,
+.surl-input:focus-visible,
+.surl-checkbox:focus-visible {
+    outline: 3px solid #667eea;
+    outline-offset: 2px;
+}
+
+/* Transitions globales */
+.surl-transition {
+    transition: all 0.3s ease;
+}
+
+/* Loading spinner (pour futures améliorations) */
+.surl-spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Tooltip (pour futures améliorations) */
+.surl-tooltip {
+    position: relative;
+    display: inline-block;
+}
+
+.surl-tooltip .surl-tooltip-text {
+    visibility: hidden;
+    width: 200px;
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    border-radius: 6px;
+    padding: 8px 12px;
+    position: absolute;
+    z-index: 1;
+    bottom: 125%;
+    left: 50%;
+    margin-left: -100px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    font-size: 14px;
+}
+
+.surl-tooltip:hover .surl-tooltip-text {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* Print styles */
+@media print {
+    body {
+        background: white;
+    }
+    
+    .surl-container {
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+    
+    .surl-button,
+    .surl-logout,
+    .surl-footer {
+        display: none;
+    }
+}
